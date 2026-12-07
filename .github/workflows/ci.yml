@@ -1,0 +1,15 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Maze solver simulation (random mazes, all assertions)
+        run: |
+          g++ -std=c++11 -O2 -Wall -Wextra -I include test/host/test_maze_solver.cpp -o test_maze
+          ./test_maze
+      - name: Bridge parsing tests
+        run: python3 bridge/test_bridge.py
